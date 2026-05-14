@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Welcome to Luray, VA · Guest Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #faf6ef;
+      --warm-white: #fffdf9;
+      --forest: #3a5a40;
+      --forest-light: #4e7a56;
+      --stone: #8c7b6b;
+      --rust: #b5522a;
+      --gold: #c8922a;
+      --text: #2c2520;
+      --text-light: #6b5e54;
+      --border: #e2d9ce;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--forest);
+      color: white;
+      text-align: center;
+      padding: 72px 24px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-tag {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: #a8d5b0;
+    }
+    .hero p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.75);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .hero-divider {
+      width: 40px;
+      height: 2px;
+      background: #a8d5b0;
+      margin: 24px auto 20px;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--warm-white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      overflow-x: auto;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 0;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 16px;
+      white-space: nowrap;
+    }
+    nav a {
+      display: block;
+      padding: 14px 18px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    nav a:hover {
+      color: var(--forest);
+      border-bottom-color: var(--forest);
+    }
+
+    /* MAIN LAYOUT */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* SECTION */
+    section {
+      margin-top: 64px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-icon {
+      font-size: 22px;
+      width: 44px;
+      height: 44px;
+      background: var(--forest);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--forest);
+    }
+    .section-header p {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    /* CARDS */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .card:hover {
+      box-shadow: 0 4px 20px rgba(58,90,64,0.1);
+      transform: translateY(-2px);
+    }
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--text-light);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .card-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      margin-right: 4px;
+    }
+    .tag-food { background: #fef3e2; color: #b07a20; }
+    .tag-coffee { background: #f0ebe4; color: #7a5c3e; }
+    .tag-outdoor { background: #e8f0e9; color: #3a5a40; }
+    .tag-winery { background: #f5eaf0; color: #7a3060; }
+    .tag-attraction { background: #e6eef8; color: #2a4a7a; }
+    .tag-shopping { background: #fce8e6; color: #8a3020; }
+    .tag-bbq { background: #fff0e6; color: #9a4a10; }
+
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--forest);
+      text-decoration: none;
+      border: 1px solid var(--forest);
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .map-link:hover {
+      background: var(--forest);
+      color: white;
+    }
+    .map-link svg {
+      width: 12px; height: 12px; fill: currentColor;
+    }
+    .web-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--stone);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .web-link:hover {
+      background: var(--stone);
+      color: white;
+      border-color: var(--stone);
+    }
+    .card-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0; }
+
+    /* TIPS BOX */
+    .tips-box {
+      background: var(--forest);
+      color: white;
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 64px;
+    }
+    .tips-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      margin-bottom: 16px;
+      color: #a8d5b0;
+    }
+    .tips-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .tips-list li {
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.85);
+      padding-left: 18px;
+      position: relative;
+    }
+    .tips-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: #a8d5b0;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 64px;
+    }
+    footer strong {
+      color: var(--forest);
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .cards { grid-template-columns: 1fr; }
+      .tips-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-tag">Your Local Field Guide</p>
+  <h1>Welcome to<br><em>Luray, Virginia</em></h1>
+  <div class="hero-divider"></div>
+  <p>Nestled in the Shenandoah Valley, Luray is full of hidden gems. Here's everything you need for an amazing stay.</p>
+</div>
+
+<!-- NAV -->
+<nav>
+  <ul>
+    <li><a href="#coffee">☕ Coffee</a></li>
+    <li><a href="#eat">🍽 Restaurants</a></li>
+    <li><a href="#drinks">🍷 Drinks</a></li>
+    <li><a href="#outdoors">🥾 Outdoors</a></li>
+    <li><a href="#attractions">🏛 Attractions</a></li>
+    <li><a href="#shopping">🛍 Shopping</a></li>
+    <li><a href="#groceries">🛒 Groceries</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- COFFEE -->
+  <section id="coffee">
+    <div class="section-header">
+      <div class="section-icon">☕</div>
+      <div>
+        <h2>Coffee & Cafés</h2>
+        <p>Start your morning right</p>
+      </div>
+    </div>
+    <div class="cards">
+
+      <div class="card">
+        <span class="card-tag tag-coffee">Coffee</span>
+        <div class="card-name">Broad Porch Coffee</div>
+        <div class="card-desc">A beloved downtown staple serving specialty coffee roasted fresh from their own roastery. Warm, welcoming vibe with great food too. Our top pick for a morning stop.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=Broad+Porch+Coffee+20+West+Main+Street+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+          <a class="web-link" href="https://www.broadporchcoffee.com" target="_blank">Website →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-coffee">Café & Bakery</span>
+        <div class="card-name">Gathering Grounds Patisserie</div>
+        <div class="card-desc">Charming café with house-baked pastries, sandwiches, and espresso made with locally-roasted Red Rooster Coffee. Cozy indoor space plus an outdoor patio — always buzzing on weekends.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=Gathering+Grounds+Patisserie+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+          <a class="web-link" href="https://ggrounds.com" target="_blank">Website →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RESTAURANTS -->
+  <section id="eat">
+    <div class="section-header">
+      <div class="section-icon">🍽</div>
+      <div>
+        <h2>Restaurants</h2>
+        <p>From farm-to-table to local favorites</p>
+      </div>
+    </div>
+    <div class="cards">
+
+      <div class="card">
+        <span class="card-tag tag-food">Farm-to-Table</span>
+        <div class="card-name">Chop House Bistro</div>
+        <div class="card-desc">The go-to upscale dinner spot in Luray. Seasonal ingredients, carefully crafted cocktails, and outstanding service in a warm, inviting setting. The burgers are legendary — don't skip the peach ketchup.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=Chop+House+Bistro+132+East+Main+Street+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+          <a class="web-link" href="https://www.chopbistro.com" target="_blank">Website →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-food">American</span>
+        <div class="card-name">Porch & Vine</div>
+        <div class="card-desc">One of Luray's newest and most talked-about restaurants. Fresh, seasonal menu with a great atmosphere — snag a reservation, as it fills up fast on weekends.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=Porch+and+Vine+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+          <a class="web-link" href="https://www.porchandvineluray.com" target="_blank">Website →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-food">Fine Dining</span>
+        <div class="card-name">The Speakeasy at The Mimslyn Inn</div>
+        <div class="card-desc">One of Virginia's most beloved historic country inns. Elegant dining with exceptional seafood, filet mignon, and scallops. Make a reservation — limited seating and worth every bit of the splurge. The bar is open to non-guests too — great for a nightcap.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=The+Mimslyn+Inn+401+West+Main+Street+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+          <a class="web-link" href="https://mimslyninn.com/luray-hotel-dining/the-speakeasy/" target="_blank">Website →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-food">Asian</span>
+        <div class="card-name">Asian Station</div>
+        <div class="card-desc">A local gem run by owners Nat and Gift who pour real heart into every dish. Try the Thai Basil Chicken, Pad Thai, or the dangerously addictive Crab Rangoon. The Thai iced tea is a must.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=Asian+Station+113+East+Main+Street+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+          <a class="web-link" href="https://www.facebook.com/asianstationluray" target="_blank">Facebook →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-bbq">BBQ</span>
+        <div class="card-name">Triple Crown BBQ</div>
+        <div class="card-desc">Seasonal weekend BBQ stand serving authentic Carolina-style smoked meats in small batches. Pulled pork, ribs, smoked chicken — all slow-smoked to perfection. Locals rave, visitors come back every trip.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=Triple+Crown+BBQ+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-food">Deli & Market</span>
+        <div class="card-name">West Main Market & Beer Garden</div>
+        <div class="card-desc">Full-service deli with homemade soups, salads, fresh produce, specialty groceries, and a solid beer and wine selection. Perfect for stocking up on snacks or grabbing a quick, quality lunch.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=West+Main+Market+123+West+Main+Street+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+          <a class="web-link" href="https://www.westmainmarketluray.com" target="_blank">Website →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-food">Mexican</span>
+        <div class="card-name">Rancho Viejo Mexican Grill</div>
+        <div class="card-desc">A local favorite for big burritos, nachos, quesadillas, and cheese dip. Casual, no-frills, and consistently great. The kind of place you'll find yourself going back to twice in a weekend.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=Rancho+Viejo+Mexican+Grill+709+East+Main+Street+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-food">Ice Cream</span>
+        <div class="card-name">Flotzie's Ice Cream</div>
+        <div class="card-desc">A Luray institution since 2003. End any day here with a scoop (or three) in a charming outdoor setting. Simple, sweet, and always worth the stop.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=Flotzie%27s+Ice+Cream+1034+US+HWY+211+West+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DRINKS -->
+  <section id="drinks">
+    <div class="section-header">
+      <div class="section-icon">🍷</div>
+      <div>
+        <h2>Wineries, Breweries & Distilleries</h2>
+        <p>The Shenandoah Valley is wine country</p>
+      </div>
+    </div>
+    <div class="cards">
+
+      <div class="card">
+        <span class="card-tag tag-winery">Winery</span>
+        <div class="card-name">Wisteria Farm & Vineyard</div>
+        <div class="card-desc">A working farm winery where goats, chickens, and roosters roam freely. Cozy indoor and outdoor seating, play areas for kids, and a genuinely warm atmosphere. One of the most charming stops in the valley.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=Wisteria+Farm+and+Vineyard+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+          <a class="web-link" href="https://wisteriavineyard.com" target="_blank">Website →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-winery">Winery</span>
+        <div class="card-name">Castle Vineyards</div>
+        <div class="card-desc">Right in Luray on a working cattle farm. Industrial-style tasting room with billiards, board games, and TVs — plus great wine. Ask for the Red Barren red. Easy, fun afternoon vibe.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=Castle+Vineyards+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-winery">Distillery & Winery</span>
+        <div class="card-name">River Hill Wine & Spirits</div>
+        <div class="card-desc">Family-owned farm distillery along the Shenandoah River making small-batch bourbon, corn whiskey, and country wines. A uniquely Virginia experience — the family has farmed here for over 200 years.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=River+Hill+Wine+and+Spirits+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+          <a class="web-link" href="https://shenandoah-river.com/river-hill-country-winery/" target="_blank">Website →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-winery">Brewery</span>
+        <div class="card-name">Hawksbill Brewing Co.</div>
+        <div class="card-desc">The local craft brewery — great outdoor space, friendly staff, and solid rotating taps. Perfect spot to unwind after a day of hiking. Beers to go are always a good call.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=Hawksbill+Brewing+Company+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+          <a class="web-link" href="https://hawksbillbrewing.com" target="_blank">Website →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-winery">Wine Bar</span>
+        <div class="card-name">The Valley Cork</div>
+        <div class="card-desc">Downtown wine bar with an excellent Virginia wine selection and charcuterie boards. Great for a low-key evening out without the drive to a vineyard.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=The+Valley+Cork+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- OUTDOORS -->
+  <section id="outdoors">
+    <div class="section-header">
+      <div class="section-icon">🥾</div>
+      <div>
+        <h2>Outdoors & Nature</h2>
+        <p>The Shenandoah is your backyard</p>
+      </div>
+    </div>
+    <div class="cards">
+
+      <div class="card">
+        <span class="card-tag tag-outdoor">National Park</span>
+        <div class="card-name">Shenandoah National Park</div>
+        <div class="card-desc">Over 200,000 acres of trails, waterfalls, and wildlife. Enter at Thornton Gap (about 30 min away). Keep an eye out for deer and black bears. Fall foliage here is absolutely stunning.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=Shenandoah+National+Park+Thornton+Gap+Entrance" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+          <a class="web-link" href="https://www.nps.gov/shen" target="_blank">Website →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-outdoor">Scenic Drive</span>
+        <div class="card-name">Skyline Drive</div>
+        <div class="card-desc">The 105-mile ridge road through Shenandoah National Park with panoramic valley views at every overlook. Drive the whole thing or just a stretch — either way, pull over often. No bad views.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=Skyline+Drive+Shenandoah+National+Park+Virginia" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+          <a class="web-link" href="https://www.nps.gov/shen/planyourvisit/skyline-drive.htm" target="_blank">Website →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-outdoor">Hike</span>
+        <div class="card-name">Stony Man Mountain Trail</div>
+        <div class="card-desc">One of the most accessible yet rewarding hikes in the Shenandoah — a short loop with big payoff views at the second-highest peak in the park. Great for all skill levels.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=Stony+Man+Mountain+Hike+Shenandoah+National+Park" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-outdoor">Greenway</span>
+        <div class="card-name">Hawksbill Greenway</div>
+        <div class="card-desc">A lovely 2-mile walking and biking path along Hawksbill Creek right in downtown Luray. Easy, peaceful, and perfect for a morning stroll or evening wind-down.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=Hawksbill+Greenway+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-outdoor">River</span>
+        <div class="card-name">Shenandoah River Outfitters</div>
+        <div class="card-desc">The local go-to for tubing, kayaking, canoeing, and rafting on the Shenandoah River. They handle rentals and shuttle service — just show up and float. A quintessential Luray summer experience. Book ahead on weekends.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=Shenandoah+River+Outfitters+6502+S+Page+Valley+Rd+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+          <a class="web-link" href="https://shenandoah-river.com" target="_blank">Website →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ATTRACTIONS -->
+  <section id="attractions">
+    <div class="section-header">
+      <div class="section-icon">🏛</div>
+      <div>
+        <h2>Attractions</h2>
+        <p>Luray's most iconic stops</p>
+      </div>
+    </div>
+    <div class="cards">
+
+      <div class="card">
+        <span class="card-tag tag-attraction">Must-See</span>
+        <div class="card-name">Luray Caverns</div>
+        <div class="card-desc">The largest cavern on the East Coast and a US National Landmark. Towering stalactite columns, crystal-clear pools, and the world-famous Great Stalacpipe Organ. Your admission also covers the Heritage Village, Car Museum, and Toy Town. Book tickets online.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=Luray+Caverns+101+Cave+Hill+Road+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+          <a class="web-link" href="https://luraycaverns.com" target="_blank">Website →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-attraction">Museum</span>
+        <div class="card-name">Car & Carriage Caravan Museum</div>
+        <div class="card-desc">Over 100 antique vehicles including an 1897 Mercedes-Benz — one of the oldest functioning cars in the US. Included with your Luray Caverns ticket. A surprisingly fascinating way to spend an hour.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=Car+and+Carriage+Caravan+Museum+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+          <a class="web-link" href="https://luraycaverns.com/car-carriage-caravan-museum/" target="_blank">Website →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-attraction">History</span>
+        <div class="card-name">Shenandoah Heritage Village</div>
+        <div class="card-desc">A 7-acre living history complex with endangered 19th-century buildings, Civil War soldier signatures, a small vineyard, and flower gardens. Free with your Caverns ticket.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=Shenandoah+Heritage+Village+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-attraction">Pop Culture</span>
+        <div class="card-name">Cooter's Place (Dukes of Hazzard Museum)</div>
+        <div class="card-desc">A fun, quirky slice of Americana celebrating the Dukes of Hazzard TV show. The actor who played Cooter is often there on Saturdays. Free to visit and totally worth a quick stop.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=Cooter%27s+Place+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-attraction">Market</span>
+        <div class="card-name">Luray Farmers Market</div>
+        <div class="card-desc">Seasonal Saturday market (May–October, 9am–1pm) in downtown Luray. Local produce, baked goods, and artisan vendors. A great way to start a weekend morning if the timing lines up.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=Luray+Farmers+Market+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SHOPPING -->
+  <section id="shopping">
+    <div class="section-header">
+      <div class="section-icon">🛍</div>
+      <div>
+        <h2>Shopping & Strolling</h2>
+        <p>Downtown Luray has more charm than you'd expect</p>
+      </div>
+    </div>
+    <div class="cards">
+
+      <div class="card">
+        <span class="card-tag tag-shopping">Art Gallery</span>
+        <div class="card-name">The Art Space on 211</div>
+        <div class="card-desc">A stunning local art gallery housed in an old downtown warehouse. Rotating exhibits from regional artists. Perfect for a rainy day — pair it with lunch at Gathering Grounds across the street.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=The+Art+Space+on+211+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-shopping">Boutique</span>
+        <div class="card-name">Compass Tea Room</div>
+        <div class="card-desc">Beyond the tea, Compass has a lovely boutique with clothing, jewelry, and unique gifts. Great for browsing and picking up something local to bring home.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=Compass+Tea+Room+5+Broad+Street+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-shopping">Grocery</span>
+        <div class="card-name">West Main Market</div>
+        <div class="card-desc">Your best bet for specialty groceries, wine, cheese, and freshly made deli items. Great for stocking the cabin before a hike or putting together a picnic spread.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=West+Main+Market+123+West+Main+Street+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+          <a class="web-link" href="https://www.westmainmarketluray.com" target="_blank">Website →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GROCERIES -->
+  <section id="groceries">
+    <div class="section-header">
+      <div class="section-icon">🛒</div>
+      <div>
+        <h2>Groceries & Necessities</h2>
+        <p>Stock up for your stay</p>
+      </div>
+    </div>
+    <div class="cards">
+
+      <div class="card">
+        <span class="card-tag tag-shopping">Grocery</span>
+        <div class="card-name">Food Lion</div>
+        <div class="card-desc">Your go-to full-service grocery store in town. Great for stocking up on everything you need for the stay — produce, snacks, drinks, and all the basics.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=Food+Lion+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+          <a class="web-link" href="https://www.foodlion.com" target="_blank">Website →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-shopping">Supercenter</span>
+        <div class="card-name">Walmart Supercenter</div>
+        <div class="card-desc">Need supplies, forgotten toiletries, charcoal, or anything else? Walmart has you covered. Convenient stop on the way into town or anytime during your stay.</div>
+        <div class="card-links">
+          <a class="map-link" href="https://maps.google.com/?q=Walmart+Supercenter+Luray+VA" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Map</a>
+          <a class="web-link" href="https://www.walmart.com" target="_blank">Website →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TIPS BOX -->
+  <div class="tips-box">
+    <h3>📌 Good to Know</h3>
+    <ul class="tips-list">
+      <li>Book Luray Caverns tickets online — lines get long on weekends</li>
+      <li>Skyline Drive has a $35 entrance fee per vehicle</li>
+      <li>Farmers Market runs Saturdays, May–Oct, 9am–1pm downtown</li>
+      <li>Triple Crown BBQ is seasonal — weekends only, check before you go</li>
+      <li>River tubing books up fast on summer weekends — reserve ahead</li>
+      <li>Most downtown restaurants are closed on Mondays or Tuesdays</li>
+      <li>Cell service can be spotty on Skyline Drive — download maps offline</li>
+      <li>Food Lion and Walmart are both in town for groceries and supplies</li>
+    </ul>
+  </div>
+
+</main>
+
+<footer>
+  <strong>Sleepy Rentals · Luray, Virginia</strong><br>
+  <span>Have a wonderful stay in the Shenandoah Valley 🌿</span>
+</footer>
+
+</body>
+</html>
